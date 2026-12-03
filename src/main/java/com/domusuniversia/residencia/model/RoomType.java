@@ -4,6 +4,8 @@ import lombok.Getter;
 
 @Getter
 public enum RoomType {
-    BASIC,
-    PREMIUM
+    RESIDENCIA,
+    STUDIO_PREMIUM,
+    STUDIO,
+    STUDIO_LITE
 }

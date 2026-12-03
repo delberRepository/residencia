@@ -6,13 +6,17 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/residencia
     username: postgres
-    password: tu_password
+    password: ${DB_PASSWORD}
 
   security:
     user:
-      name: admin
-      password: admin
+      name: ${APP_ADMIN_USER}
+      password: ${APP_ADMIN_PASSWORD}
 
   jpa:
     hibernate:
       ddl-auto: update
+
+google:
+  sheets:
+    spreadsheet-id: "1o1yqYY2rguc9mXbgr2dFB1I_fD6PIY9zLJnxJ19uRV0"

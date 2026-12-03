@@ -1,4 +1,7 @@
 package com.domusuniversia.residencia.service;
+import com.domusuniversia.residencia.model.GoogleSheetsOutbox;
+import com.domusuniversia.residencia.repository.GoogleSheetsOutboxRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.domusuniversia.residencia.dto.PreSaveRequest;
 import com.domusuniversia.residencia.model.PreSave;
@@ -12,17 +15,20 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public class PreSaveService {
     private final PreSaveRepository preSaveRepository;
+    private final GoogleSheetsOutboxRepository outboxRepository;
 
+    @Transactional
     public PreSave create(PreSaveRequest request) {
+
         if (request.getName() == null || request.getName().isBlank()
                 || request.getSurname() == null || request.getSurname().isBlank()
                 || request.getBirthDate() == null
-                /*|| request.getEntryDate() == null*/
                 || request.getEducation() == null || request.getEducation().isBlank()
                 || request.getStayDuration() == null || request.getRoomType() == null
                 || request.getEmail() == null || request.getEmail().isBlank()
                 || request.getPhoneNumber() == null || request.getPhoneNumber().isBlank()
                 || !request.isConsent()) {
+
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Completa todos los campos y acepta el consentimiento."
@@ -33,13 +39,20 @@ public class PreSaveService {
         preSave.setName(request.getName().trim());
         preSave.setSurname(request.getSurname().trim());
         preSave.setBirthDate(request.getBirthDate());
-        /*preSave.setEntryDate(request.getEntryDate());*/
         preSave.setEducation(request.getEducation().trim());
         preSave.setStayDuration(request.getStayDuration());
         preSave.setRoomType(request.getRoomType());
         preSave.setEmail(request.getEmail().trim());
         preSave.setPhoneNumber(request.getPhoneNumber().trim());
         preSave.setConsent(request.isConsent());
-        return preSaveRepository.save(preSave);
+
+        PreSave saved = preSaveRepository.save(preSave);
+
+        GoogleSheetsOutbox outbox = new GoogleSheetsOutbox();
+        outbox.setPreSaveId(saved.getId());
+
+        outboxRepository.save(outbox);
+
+        return saved;
     }
 }
