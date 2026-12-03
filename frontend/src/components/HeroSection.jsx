@@ -89,8 +89,10 @@ function HeroSection() {
                   Tipo de habitación
                   <select name="roomType" className="form-input" required>
                     <option value="">Seleccionar</option>
-                    <option value="BASIC">Basic</option>
-                    <option value="PREMIUM">Premium</option>
+                    <option value="RESIDENCIA">Residencia</option>
+                    <option value="STUDIO_PREMIUM">Studio Premium</option>
+                    <option value="STUDIO">Studio</option>
+                    <option value="STUDIO_LITE">Studio Lite</option>
                   </select>
                 </label>
 
