@@ -27,6 +27,7 @@ function HeroSection() {
     }
 
     try {
+      //variable de entorno que almacena donde se envia el formulario en este caso el backend
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080'
       const response = await fetch(`${apiUrl}/api/pre-save`, {
         method: 'POST',
